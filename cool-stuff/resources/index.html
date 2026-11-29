@@ -117,7 +117,7 @@
               style="width: 100%"
             />
           </a>
-          <p id="songTitle">
+          <p>
             Touching Ice - I Just Remembered Everything Always Works Out For Me
           </p>
           <h2>my links</h2>
@@ -304,6 +304,20 @@
 
       aside::-webkit-scrollbar {
         display: none; /* Older Safari and Chromium */
+      }
+
+      aside > a {
+        flex-shrink: 1; /* ...except the album art link */
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      aside > a img {
+        flex: 0 1 auto;
+        min-height: 40px; /* optional floor so the art never disappears */
+        object-fit: contain;
+        object-position: left top;
       }
 
       main {
