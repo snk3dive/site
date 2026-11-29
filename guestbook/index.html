@@ -63,7 +63,7 @@
               style="width: 100%"
             />
           </a>
-          <p id="songTitle">
+          <p>
             Touching Ice - I Just Remembered Everything Always Works Out For Me
           </p>
           <h2>my links</h2>
@@ -532,32 +532,9 @@
         runMarquee();
       }
 
-      function fitSongTitle() {
-        const el = document.getElementById("songTitle");
-        el.style.fontSize = ""; // reset to the natural size
-        if (el.scrollHeight <= el.clientHeight + 1) return; // already fits
-
-        let lo = 6; // smallest size you'll allow, in px
-        let hi = parseFloat(getComputedStyle(el).fontSize);
-        while (hi - lo > 0.5) {
-          const mid = (lo + hi) / 2;
-          el.style.fontSize = mid + "px";
-          if (el.scrollHeight <= el.clientHeight + 1) lo = mid;
-          else hi = mid;
-        }
-        el.style.fontSize = lo + "px";
-      }
-
-      // the webring widget loads late and changes the sidebar's height, so refit then too
-      const sidebarObserver = new ResizeObserver(fitSongTitle);
-      sidebarObserver.observe(document.getElementById("rightSidebar"));
-      const webring = document.querySelector("ws-widget");
-      if (webring) sidebarObserver.observe(webring);
-
       document.fonts.ready.then(() => {
         initMarquee();
         window.addEventListener("resize", initMarquee);
-        window.addEventListener("resize", fitSongTitle);
       });
 
       initWorker();
